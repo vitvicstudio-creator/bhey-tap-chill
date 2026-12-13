@@ -103,15 +103,23 @@
       align-items: center;
       padding: 0 16px 6px;
       min-height: 28px;
+      gap: 6px;
     }
 
     .mode-pill {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .mode-pill.gold-on {
+      background: rgba(251, 191, 36, 0.22);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45);
     }
 
     .btn-ghost {
@@ -130,12 +138,13 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       color: #0f172a;
       font-weight: 800;
-      font-size: 12px;
-      padding: 4px 12px;
+      font-size: 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       opacity: 0;
       transition: opacity 0.2s ease, transform 0.2s ease;
       pointer-events: none;
+      white-space: nowrap;
     }
 
     .combo-badge.active {
@@ -224,18 +233,18 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 24px;
-      padding: 26px 22px;
+      padding: 24px 20px;
       text-align: center;
     }
 
     .modal h1 { font-size: 24px; margin-bottom: 8px; }
-    .modal p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 16px; }
+    .modal p { font-size: 13.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 16px; }
 
     .mode-picker {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .mode-card {
@@ -270,7 +279,7 @@
       width: 100%;
       padding: 13px 18px;
       border-radius: 15px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
@@ -288,11 +297,17 @@
       background: linear-gradient(135deg, #fde047, #f59e0b);
       color: #101326;
       margin-bottom: 10px;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-gold.boost-ready {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #052e16;
+      box-shadow: 0 8px 22px rgba(74, 222, 128, 0.32);
     }
 
     .btn-gold:disabled {
-      opacity: 0.65;
+      opacity: 0.78;
       cursor: not-allowed;
     }
 
@@ -308,7 +323,17 @@
 
     .btn-primary:active, .btn-gold:active, .btn-secondary:active { transform: scale(0.97); }
 
-    /* Footer Promosi Rapi BHEY */
+    .studio-link {
+      margin-top: 14px;
+      font-size: 12px;
+    }
+    .studio-link a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Footer Bersih Saat Main (Anti Kepencet) */
     .bhey-footer {
       z-index: 10;
       margin: 0 16px 14px;
@@ -317,17 +342,10 @@
       background: rgba(0, 0, 0, 0.25);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
       font-size: 11px;
       color: var(--text-muted);
       padding: 10px 14px;
-    }
-    .bhey-footer a {
-      color: var(--gold);
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
     }
   </style>
 </head>
@@ -357,7 +375,7 @@
 
     <main id="game-area"></main>
 
-    <footer class="bhey-footer" style="justify-content:center;">
+    <footer class="bhey-footer">
       <span>🐝 BHEY Tap &amp; Chill • Santai &amp; Arcade</span>
     </footer>
 
@@ -365,7 +383,7 @@
     <div class="overlay" id="start-overlay">
       <div class="modal">
         <h1>🐝 BHEY Tap &amp; Chill</h1>
-        <p>Pilih mode bermain santai sesuai mood kamu, lalu pecahkan gelembungnya!</p>
+        <p id="start-note">Pilih mode bermain santai sesuai mood kamu, lalu pecahkan gelembungnya!</p>
 
         <div class="mode-picker">
           <button type="button" class="mode-card selected" data-mode="arcade" id="pick-arcade">
@@ -378,12 +396,17 @@
           </button>
         </div>
 
+        <!-- IKLAN #1: Booster Banjir Emas 2x Skor di Menu Depan -->
+        <button class="btn-gold" id="gold-boost-btn">
+          🌟 Mode Banjir Emas 2x Skor (Iklan)
+        </button>
+
         <button class="btn-primary" id="start-btn">Mulai Main</button>
-        <div style="margin-top: 14px; font-size: 12px;">
+
+        <div class="studio-link">
           <a href="https://vitvicstudio-creator.github.io/bhey-web-studio/"
              onclick="if(window.Telegram?.WebApp?.openLink){event.preventDefault();window.Telegram.WebApp.openLink(this.href);}"
-             target="_blank" rel="noopener"
-             style="color: var(--gold); font-weight: 700; text-decoration: none;">
+             target="_blank" rel="noopener">
             💼 Bikin Web / Game? Cek BHEY Web Studio ↗
           </a>
         </div>
@@ -397,18 +420,18 @@
         <p id="result-note">Santai tapi seru. Skor kamu:</p>
         <div class="final-score" id="final-score">0</div>
 
-        <!-- Tombol Cuan Monetag (Hanya muncul di akhir ronde Arcade) -->
+        <!-- IKLAN #2: Lanjut +15 Detik Ekstra di Akhir Arcade -->
         <button class="btn-gold" id="continue-ad-btn" style="display:none;">
           ⚡ Lanjut +15 Detik (Tonton Iklan)
         </button>
 
         <button class="btn-primary" id="restart-btn">Main Lagi</button>
         <button class="btn-secondary" id="change-mode-btn">Ganti Mode</button>
-        <div style="margin-top: 14px; font-size: 12px;">
+
+        <div class="studio-link">
           <a href="https://vitvicstudio-creator.github.io/bhey-web-studio/"
              onclick="if(window.Telegram?.WebApp?.openLink){event.preventDefault();window.Telegram.WebApp.openLink(this.href);}"
-             target="_blank" rel="noopener"
-             style="color: var(--gold); font-weight: 700; text-decoration: none;">
+             target="_blank" rel="noopener">
             💼 Bikin Web / Game? Cek BHEY Web Studio ↗
           </a>
         </div>
@@ -433,6 +456,8 @@
     const stopOrMenuBtn = document.getElementById("stop-or-menu-btn");
 
     const startOverlay = document.getElementById("start-overlay");
+    const startNoteEl = document.getElementById("start-note");
+    const goldBoostBtn = document.getElementById("gold-boost-btn");
     const endOverlay = document.getElementById("end-overlay");
     const endTitleEl = document.getElementById("end-title");
     const finalScoreEl = document.getElementById("final-score");
@@ -459,6 +484,8 @@
     let combo = 0;
     let isPlaying = false;
     let usedExtraTime = false;
+    let goldBoostReady = false;
+    let roundGoldBoost = false;
     let spawnTimer = null;
     let countdownTimer = null;
     let soundEnabled = localStorage.getItem("bheyTapChillSound") !== "off";
@@ -580,15 +607,30 @@
       localStorage.setItem(getHighScoreKey(mode), String(val));
     }
 
+    function refreshGoldBoostButton() {
+      if (goldBoostReady) {
+        goldBoostBtn.classList.add("boost-ready");
+        goldBoostBtn.disabled = true;
+        goldBoostBtn.textContent = "✅ Banjir Emas 2x: SIAP! Klik Mulai Main";
+      } else {
+        goldBoostBtn.classList.remove("boost-ready");
+        goldBoostBtn.disabled = false;
+        goldBoostBtn.textContent = "🌟 Mode Banjir Emas 2x Skor (Iklan)";
+      }
+    }
+
     function refreshHudModeInfo() {
       highScoreEl.textContent = getHighScore(selectedMode);
+      const boostTag = roundGoldBoost ? " ⚡2X EMAS" : "";
+      modePillEl.classList.toggle("gold-on", roundGoldBoost);
+
       if (selectedMode === "zen") {
-        modePillEl.textContent = "Mode: Zen (Santai)";
+        modePillEl.textContent = `Mode: Zen${boostTag}`;
         timeLabelEl.textContent = "Santai";
         timeEl.textContent = "∞";
         stopOrMenuBtn.textContent = "Selesai";
       } else {
-        modePillEl.textContent = "Mode: Arcade";
+        modePillEl.textContent = `Mode: Arcade${boostTag}`;
         timeLabelEl.textContent = "Waktu";
         timeEl.textContent = `${timeLeft}s`;
         stopOrMenuBtn.textContent = "Ulang";
@@ -640,7 +682,8 @@
       const x = Math.random() * (maxX - padding) + padding;
       const y = Math.random() * (maxY - padding) + padding;
       const color = BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)];
-      const isBonus = Math.random() < 0.16;
+      const bonusChance = roundGoldBoost ? 0.38 : 0.16;
+      const isBonus = Math.random() < bonusChance;
 
       const bubble = document.createElement("div");
       bubble.className = "bubble";
@@ -662,14 +705,16 @@
         combo += 1;
         const multiplier = Math.min(4, 1 + Math.floor(combo / 3));
         const basePoints = isBonus ? 25 : 10;
-        const gained = basePoints * multiplier;
+        const boostMult = roundGoldBoost ? 2 : 1;
+        const gained = basePoints * multiplier * boostMult;
 
         score += gained;
         scoreEl.textContent = score;
         updateComboBadge();
         playPopSound(combo, isBonus);
 
-        showFloatingText(x, y, `+${gained}`, isBonus ? "#fde047" : "#4ade80");
+        const labelText = roundGoldBoost ? `+${gained} ✨` : `+${gained}`;
+        showFloatingText(x, y, labelText, isBonus ? "#fde047" : "#4ade80");
         bubble.remove();
       });
 
@@ -733,12 +778,16 @@
       timeLeft = GAME_DURATION;
       combo = 0;
       usedExtraTime = false;
+      roundGoldBoost = goldBoostReady;
+      goldBoostReady = false;
       isPlaying = true;
 
       scoreEl.textContent = "0";
       updateComboBadge();
+      refreshGoldBoostButton();
       refreshHudModeInfo();
       gameArea.innerHTML = "";
+      startNoteEl.textContent = "Pilih mode bermain santai sesuai mood kamu, lalu pecahkan gelembungnya!";
 
       startOverlay.classList.add("hidden");
       endOverlay.classList.add("hidden");
@@ -779,6 +828,31 @@
       endOverlay.classList.remove("hidden");
     }
 
+    // IKLAN #1: Aktifkan Banjir Emas 2x Skor
+    goldBoostBtn.addEventListener("click", () => {
+      if (goldBoostReady) return;
+      if (typeof window.show_12468392 !== "function") {
+        startNoteEl.textContent = "Buka lewat Bot Telegram @BotNoSay_bot untuk aktifkan Mode Banjir Emas!";
+        return;
+      }
+
+      goldBoostBtn.disabled = true;
+      goldBoostBtn.textContent = "Memuat Iklan...";
+
+      window.show_12468392()
+        .then(() => {
+          goldBoostReady = true;
+          refreshGoldBoostButton();
+          startNoteEl.textContent = "🌟 Banjir Emas 2x AKTIF! Klik Mulai Main sekarang!";
+          playPopSound(4, true);
+        })
+        .catch(() => {
+          refreshGoldBoostButton();
+          startNoteEl.textContent = "Iklan belum tersedia atau ditutup sebelum selesai.";
+        });
+    });
+
+    // IKLAN #2: Lanjut +15 Detik Ekstra
     continueAdBtn.addEventListener("click", () => {
       if (typeof window.show_12468392 !== "function") {
         resultNoteEl.textContent = "Buka game lewat Bot Telegram @BotNoSay_bot untuk klaim +15 detik!";
@@ -819,12 +893,15 @@
     changeModeBtn.addEventListener("click", () => {
       clearTimers();
       isPlaying = false;
+      roundGoldBoost = false;
       gameArea.innerHTML = "";
       endOverlay.classList.add("hidden");
       startOverlay.classList.remove("hidden");
+      refreshGoldBoostButton();
       refreshHudModeInfo();
     });
 
+    refreshGoldBoostButton();
     refreshHudModeInfo();
   </script>
 </body>
